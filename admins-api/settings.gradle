@@ -1,1 +1,25 @@
 rootProject.name = 'admins-api'
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+
+        maven {
+            name = 'GitHubPackages'
+            url = uri(
+                    'https://maven.pkg.github.com/artifact911/version-catalog'
+            )
+
+            credentials {
+                username = providers.gradleProperty('gpr.user').orNull
+                password = providers.gradleProperty('gpr.key').orNull
+            }
+        }
+    }
+
+    versionCatalogs {
+        create('libs') {
+            from('com.artifact:version-catalog:1.0.0-SNAPSHOT')
+        }
+    }
+}
